@@ -75,3 +75,15 @@
   // Active uniquement la palette commune CSSBASE ; aucun style de composant local.
   document.documentElement.dataset.lcdpEspace = window.SITE_CONFIG.espace;
 })();
+
+
+// Contrôleur d’infobulles commun, sans style local ni duplication.
+(() => {
+  "use strict";
+  if (window.LCDPInfobulles || document.querySelector("script[data-lcdp-infobulles]")) return;
+  const script = document.createElement("script");
+  script.src = window.SITE_CONFIG.objetUrl("/JSBASE/lcdp-tooltip.js");
+  script.setAttribute("data-lcdp-infobulles", "");
+  script.addEventListener("error", () => { script.remove(); console.error("Contrôleur d’infobulles indisponible."); }, {once:true});
+  document.head.appendChild(script);
+})();
