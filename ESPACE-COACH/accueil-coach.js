@@ -266,10 +266,10 @@
   async function demarrer() {
     if (!endpoint) { window.LCDP_echecAccueilCoach(); return; }
     try {
-      const r = await fetch(endpoint + "/session", { credentials: "include", cache: "no-store", headers: { Accept: "application/json" } });
+      const r = await fetch(endpoint + "/session", { credentials: "include", cache: "no-store", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(15000) });
       if (r.status === 401) { rediriger(); return; }
       const session = await r.json().catch(() => null);
-      if (!r.ok || session?.success !== true || !session.id) throw new Error("Session COACH indisponible.");
+      if (!r.ok || session?.success !== true || !(session.idcoach || session.id)) throw new Error("Session COACH indisponible.");
       presenterCompte(session);
       const composants = [bandeau().catch(e => console.warn("Bandeau COACH :", e)), footer().catch(e => console.warn("Footer COACH :", e))];
       await afficherMenuCoach();
@@ -278,7 +278,7 @@
       contenu.setAttribute("aria-busy", "false");
       erreur.hidden = true;
       masquerAttente();
-      afficherOnboardingInitial(session, "coach");
+      // L’arrivée sur l’accueil COACH ne déclenche aucun rendez-vous automatique.
     } catch (e) {
       console.error("Accueil COACH :", e);
       masquerAttente();
