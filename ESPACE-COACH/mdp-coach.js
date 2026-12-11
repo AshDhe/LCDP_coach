@@ -19,8 +19,8 @@
   const connexion=typeof cfg.publicUrl==="function"?cfg.publicUrl("/ESPACE-PUBLIC/connexion-coach.html"):"https://lacleduparc.fr/ESPACE-PUBLIC/connexion-coach.html";
   const accueil=typeof cfg.coachUrl==="function"?cfg.coachUrl("/ESPACE-COACH/accueil-coach.html"):"https://coach.lacleduparc.fr/ESPACE-COACH/accueil-coach.html";
   const valide=["create","reset"].includes(mode)&&typeof token==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token);
-  if(!valide){submit.disabled=true;password.disabled=true;unique.disabled=true;status.textContent="Lien invalide ou expiré.";}
-  if(valide&&location.hash){history.replaceState(null,"",location.pathname+location.search);}
+  if(!valide){submit.disabled=true;password.disabled=true;unique.disabled=true;status.textContent="Lien invalide ou absent. Rouvrez votre invitation depuis votre messagerie ou demandez un nouveau lien à La Clé du Parc.";}
+  // Conserver le fragment de l’invitation jusqu’à la validation effective du mot de passe.
   document.getElementById("titre-mode").textContent=mode==="reset"?"Mise à jour du mot de passe":"Créer votre mot de passe";
   document.getElementById("afficher").addEventListener("change",e=>password.type=e.target.checked?"text":"password");
   form.addEventListener("submit",async e=>{
@@ -35,6 +35,7 @@
       const d=await r.json().catch(()=>null);
       if(!r.ok||d?.success!==true)throw Error(d?.message||"Opération impossible.");
       enregistre=true;password.value="";
+      try{history.replaceState(null,"",location.pathname);}catch{}
       if(mode==="create"){
         if(d.session!==true)throw Error("Mot de passe enregistré, mais la session n’est pas confirmée.");
         const controle=await fetch(sessionApi+"/session",{credentials:"include",cache:"no-store",headers:{Accept:"application/json"},signal:AbortSignal.timeout(15000)});
