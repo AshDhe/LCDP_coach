@@ -4,10 +4,10 @@
   const fragment=new URLSearchParams(location.hash.slice(1)), query=new URLSearchParams(location.search);
   const mode=fragment.get("mode")||query.get("mode"), token=fragment.get("token")||query.get("token");
   const cfg=window.SITE_CONFIG||{};
-  const worker=cfg.workerMdptokenzCoachUrl||cfg.WORKER_MDPTOKENZ_COACH_URL||"https://mdptokenz-coach-api.lacleducoach.fr";
-  const sessionApi=String(cfg.workerConnexionCoachUrl||cfg.WORKER_CONNEXION_COACH_URL||"https://connexion-coach-api.lacleducoach.fr").replace(/\/+$/,"");
-  const connexion=typeof cfg.publicUrl==="function"?cfg.publicUrl("/ESPACE-PUBLIC/connexion-coach.html"):"https://lacleducoach.fr/ESPACE-PUBLIC/connexion-coach.html";
-  const accueil=typeof cfg.coachUrl==="function"?cfg.coachUrl("/ESPACE-COACH/accueil-coach.html"):"https://coach.lacleducoach.fr/ESPACE-COACH/accueil-coach.html";
+  const worker=cfg.workerMdptokenzCoachUrl||cfg.WORKER_MDPTOKENZ_COACH_URL||"https://mdptokenz-coach-api.lacleduparc.fr";
+  const sessionApi=String(cfg.workerConnexionCoachUrl||cfg.WORKER_CONNEXION_COACH_URL||"https://connexion-coach-api.lacleduparc.fr").replace(/\/+$/,"");
+  const connexion=typeof cfg.publicUrl==="function"?cfg.publicUrl("/ESPACE-PUBLIC/connexion-coach.html"):"https://lacleduparc.fr/ESPACE-PUBLIC/connexion-coach.html";
+  const accueil=typeof cfg.coachUrl==="function"?cfg.coachUrl("/ESPACE-COACH/accueil-coach.html"):"https://coach.lacleduparc.fr/ESPACE-COACH/accueil-coach.html";
   const valide=["create","reset"].includes(mode)&&typeof token==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token);
   if(!valide){submit.disabled=true;status.textContent="Lien invalide ou expiré.";}
   if(valide&&location.hash){history.replaceState(null,"",location.pathname+location.search);}
